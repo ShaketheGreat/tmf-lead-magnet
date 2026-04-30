@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Town Mayor Financial - Free Fundability Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="logo-section">
+                    <img src="logo.svg" alt="Town Mayor Financial" class="logo">
+                </div>
+                <h1>Get Your Free Fundability Assessment</h1>
+                <p class="hero-subtitle">Discover exactly what's blocking your business from getting funded — in 48 hours, no pitch</p>
+                
+                <!-- Lead Magnet Offer -->
+                <div class="offer-box">
+                    <h2>Free: Business Fundability Diagnostic</h2>
+                    <p>Most business owners don't know why lenders say "no." We'll run a free diagnostic and tell you exactly what's broken.</p>
+                    <ul class="benefits">
+                        <li>✓ Identify missing fundability factors</li>
+                        <li>✓ Get a 30-60 day action plan</li>
+                        <li>✓ Understand your funding gaps</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Email Capture Form -->
+        <section class="form-section">
+            <form id="leadForm" class="form-container">
+                <h3>Get Your Free Assessment</h3>
+                <p>Enter your details below. We'll send your diagnostic within 48 hours.</p>
+                
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        placeholder="First Name" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="businessName" 
+                        name="businessName" 
+                        placeholder="Business Name" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Email Address" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="Phone Number" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <select id="fundingNeed" name="fundingNeed" required>
+                        <option value="">What are you looking to fund?</option>
+                        <option value="growth">Business Growth</option>
+                        <option value="equipment">Equipment/Inventory</option>
+                        <option value="working">Working Capital</option>
+                        <option value="consolidation">Debt Consolidation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="cta-button">Get My Free Assessment</button>
+                <p class="form-disclaimer">We respect your privacy. Your info is secure and won't be shared.</p>
+            </form>
+        </section>
+
+        <!-- Value Props -->
+        <section class="value-props">
+            <h2>Why Town Mayor Financial?</h2>
+            <div class="props-grid">
+                <div class="prop-card">
+                    <h3>📋 Real Diagnosis</h3>
+                    <p>We don't just say "yes" or "no." We tell you exactly which fundability factors need fixing and how to fix them.</p>
+                </div>
+                <div class="prop-card">
+                    <h3>🎯 30-60 Day Plan</h3>
+                    <p>Most fundability gaps are fixable in 30-60 days if you know what to fix. We give you the roadmap.</p>
+                </div>
+                <div class="prop-card">
+                    <h3>💰 Proven Path</h3>
+                    <p>Our clients go from "repeatedly denied" to fully funded. We've helped 100+ businesses access $5M+ in capital.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof -->
+        <section class="social-proof">
+            <h3>Trusted by Business Owners Across America</h3>
+            <div class="proof-stats">
+                <div class="stat">
+                    <h4>100+</h4>
+                    <p>Businesses Funded</p>
+                </div>
+                <div class="stat">
+                    <h4>$5M+</h4>
+                    <p>Capital Accessed</p>
+                </div>
+                <div class="stat">
+                    <h4>48hrs</h4>
+                    <p>Diagnostic Turnaround</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer CTA -->
+        <section class="footer-cta">
+            <p>Ready to see where your business stands?</p>
+            <p class="footer-note">No payment. No long calls. Just honest insights.</p>
+        </section>
+    </div>
+
+    <!-- Success Modal (post-submit) -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2>✓ Assessment Request Received</h2>
+            <p>We'll send your free fundability diagnostic within 48 hours.</p>
+            <p>Check your email for next steps (and check spam just in case).</p>
+            <hr>
+            <p><strong>In the meantime:</strong></p>
+            <p>Ready to actually solve your fundability gaps? We offer a full Fundability Program ($2,997) that walks you through the complete system.</p>
+            <a href="#" class="modal-cta">Learn About Our Full Program</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
