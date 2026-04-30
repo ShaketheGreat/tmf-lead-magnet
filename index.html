@@ -3,153 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Town Mayor Financial - Free Fundability Assessment</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Town Mayor Financial | Meet Sharon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0f1e;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 24px;
+            background: rgba(10,15,30,0.95);
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+            z-index: 100;
+        }
+        .logo-badge {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #d4af37, #b8962e);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 14px;
+            color: #0a0f1e;
+        }
+        .brand-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #d4af37;
+        }
+        .badge {
+            margin-left: auto;
+            background: rgba(212,175,55,0.15);
+            border: 1px solid rgba(212,175,55,0.4);
+            color: #d4af37;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main */
+        .main {
+            margin-top: 80px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .powered-by {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #d4af37;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        h1 span { color: #d4af37; }
+
+        .subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 36px;
+        }
+
+        /* Agent Card */
+        .agent-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .agent-avatar {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, #d4af37, #c49b2a);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 700;
+            color: #0a0f1e;
+            margin: 0 auto 14px;
+        }
+
+        .agent-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .agent-title {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 16px;
+        }
+
+        .status-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #4ade80;
+            font-weight: 500;
+        }
+        .status-dot::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #d4af37, #b8962e);
+            color: #0a0f1e;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+        .cta-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(212,175,55,0.3);
+        }
+
+        /* Meta info */
+        .meta-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 36px;
+        }
+        .meta-row span {
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        /* Steps */
+        .steps {
+            text-align: left;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 28px;
+        }
+        .steps h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .step {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+        .step-num {
+            width: 26px; height: 26px;
+            background: rgba(212,175,55,0.15);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700;
+            color: #d4af37;
+            flex-shrink: 0;
+        }
+        .step p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+            padding-top: 3px;
+        }
+        .step p strong { color: #fff; }
+
+        /* Footer */
+        .footer {
+            margin-top: 32px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.25);
+        }
+        .footer a {
+            color: rgba(212,175,55,0.6);
+            text-decoration: none;
+        }
+
+        /* Loading state */
+        .loading-state { display: none; }
+        .loading-state.active { display: block; }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <div class="logo-section">
-                    <img src="logo.svg" alt="Town Mayor Financial" class="logo">
-                </div>
-                <h1>Get Your Free Fundability Assessment</h1>
-                <p class="hero-subtitle">Discover exactly what's blocking your business from getting funded — in 48 hours, no pitch</p>
-                
-                <!-- Lead Magnet Offer -->
-                <div class="offer-box">
-                    <h2>Free: Business Fundability Diagnostic</h2>
-                    <p>Most business owners don't know why lenders say "no." We'll run a free diagnostic and tell you exactly what's broken.</p>
-                    <ul class="benefits">
-                        <li>✓ Identify missing fundability factors</li>
-                        <li>✓ Get a 30-60 day action plan</li>
-                        <li>✓ Understand your funding gaps</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
 
-        <!-- Email Capture Form -->
-        <section class="form-section">
-            <form id="leadForm" class="form-container">
-                <h3>Get Your Free Assessment</h3>
-                <p>Enter your details below. We'll send your diagnostic within 48 hours.</p>
-                
-                <div class="form-group">
-                    <input 
-                        type="text" 
-                        id="firstName" 
-                        name="firstName" 
-                        placeholder="First Name" 
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <input 
-                        type="text" 
-                        id="businessName" 
-                        name="businessName" 
-                        placeholder="Business Name" 
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        placeholder="Email Address" 
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <input 
-                        type="tel" 
-                        id="phone" 
-                        name="phone" 
-                        placeholder="Phone Number" 
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <select id="fundingNeed" name="fundingNeed" required>
-                        <option value="">What are you looking to fund?</option>
-                        <option value="growth">Business Growth</option>
-                        <option value="equipment">Equipment/Inventory</option>
-                        <option value="working">Working Capital</option>
-                        <option value="consolidation">Debt Consolidation</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="cta-button">Get My Free Assessment</button>
-                <p class="form-disclaimer">We respect your privacy. Your info is secure and won't be shared.</p>
-            </form>
-        </section>
-
-        <!-- Value Props -->
-        <section class="value-props">
-            <h2>Why Town Mayor Financial?</h2>
-            <div class="props-grid">
-                <div class="prop-card">
-                    <h3>📋 Real Diagnosis</h3>
-                    <p>We don't just say "yes" or "no." We tell you exactly which fundability factors need fixing and how to fix them.</p>
-                </div>
-                <div class="prop-card">
-                    <h3>🎯 30-60 Day Plan</h3>
-                    <p>Most fundability gaps are fixable in 30-60 days if you know what to fix. We give you the roadmap.</p>
-                </div>
-                <div class="prop-card">
-                    <h3>💰 Proven Path</h3>
-                    <p>Our clients go from "repeatedly denied" to fully funded. We've helped 100+ businesses access $5M+ in capital.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Social Proof -->
-        <section class="social-proof">
-            <h3>Trusted by Business Owners Across America</h3>
-            <div class="proof-stats">
-                <div class="stat">
-                    <h4>100+</h4>
-                    <p>Businesses Funded</p>
-                </div>
-                <div class="stat">
-                    <h4>$5M+</h4>
-                    <p>Capital Accessed</p>
-                </div>
-                <div class="stat">
-                    <h4>48hrs</h4>
-                    <p>Diagnostic Turnaround</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer CTA -->
-        <section class="footer-cta">
-            <p>Ready to see where your business stands?</p>
-            <p class="footer-note">No payment. No long calls. Just honest insights.</p>
-        </section>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-badge">TM</div>
+        <span class="brand-name">Town Mayor Financial</span>
+        <span class="badge">AI Pre-Qualification</span>
     </div>
 
-    <!-- Success Modal (post-submit) -->
-    <div id="successModal" class="modal">
-        <div class="modal-content">
-            <h2>✓ Assessment Request Received</h2>
-            <p>We'll send your free fundability diagnostic within 48 hours.</p>
-            <p>Check your email for next steps (and check spam just in case).</p>
-            <hr>
-            <p><strong>In the meantime:</strong></p>
-            <p>Ready to actually solve your fundability gaps? We offer a full Fundability Program ($2,997) that walks you through the complete system.</p>
-            <a href="#" class="modal-cta">Learn About Our Full Program</a>
+    <!-- Main Content -->
+    <div class="main">
+        <p class="powered-by">⚡ Powered by AI</p>
+        <h1>Meet <span>Sharon</span>,<br>Your Funding Specialist</h1>
+        <p class="subtitle">Talk to Sharon to find out if your business qualifies for working capital. Quick, confidential, and no commitment required.</p>
+
+        <!-- Agent Card -->
+        <div class="agent-card">
+            <div class="agent-avatar">S</div>
+            <div class="agent-name">Sharon Cash</div>
+            <div class="agent-title">AI Funding Specialist · Town Mayor Financial</div>
+            <div class="status-dot">Ready to connect</div>
+        </div>
+
+        <!-- CTA -->
+        <button class="cta-btn" onclick="startCall()">🎙️ Talk to Sharon Now</button>
+
+        <!-- Meta -->
+        <div class="meta-row">
+            <span>⏱ 2–5 minutes</span>
+            <span>🔒 Confidential</span>
+            <span>✓ No commitment</span>
+        </div>
+
+        <!-- Steps -->
+        <div class="steps">
+            <h3>What to expect</h3>
+            <div class="step">
+                <div class="step-num">1</div>
+                <p><strong>Quick intro</strong> — Sharon will introduce herself and ask about your business.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <p><strong>A few questions</strong> — Time in business, monthly revenue, and funding goals.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <p><strong>Connect with a specialist</strong> — If you qualify, Sharon will connect you with a human funding advisor right away.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; 2026 Town Mayor Financial &middot;
+            <a href="https://townmayorfinancial.com">townmayorfinancial.com</a>
+            &middot; Business Funding Solutions
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        function startCall() {
+            // Redirect to Bland.ai agent or phone dial
+            // Configure with your Bland.ai web call embed or Twilio
+            const btn = document.querySelector('.cta-btn');
+            btn.textContent = '⏳ Connecting to Sharon...';
+            btn.disabled = true;
+
+            // TODO: Replace with actual Bland.ai web call integration
+            // Option 1: Redirect to phone
+            // window.location.href = 'tel:+14153600243';
+            
+            // Option 2: Bland.ai web call embed
+            // initBlandWebCall({ agentId: 'YOUR_AGENT_ID' });
+
+            // Placeholder — shows connecting state
+            setTimeout(() => {
+                btn.textContent = '📞 Calling Sharon...';
+                // In production, this triggers the actual call
+                // For now, redirect to TMF application
+                window.location.href = 'https://jasonandersonfunding.fundflowapps.com/fundingqual-7570-4972';
+            }, 2000);
+        }
+    </script>
+
 </body>
 </html>
